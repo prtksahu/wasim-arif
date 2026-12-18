@@ -1,0 +1,8 @@
+# Build notes and working files stay local; only the site is published.
+.impeccable/
+.taste-skill/
+.claude/
+tools/raw/
+PRODUCT.md
+DESIGN.md
+build/

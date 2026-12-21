@@ -410,7 +410,8 @@ section { position: relative; }
 .more-btn { margin-top: 1rem; }
 
 /* ---------- honours ---------- */
-.patents { margin: 0 0 3rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+#patents { min-height: 0; }
+.patents { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .patent {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) 72px; gap: clamp(1rem, 3vw, 3rem); align-items: center;
   padding: clamp(1.1rem, 2.4vh, 1.6rem) 0; border-bottom: 1px solid var(--line); transition: background 0.3s;
@@ -421,7 +422,7 @@ section { position: relative; }
 .patent h3 span { display: block; font-family: var(--display); font-variation-settings: 'wdth' 76; font-weight: 600; font-size: 13px; color: var(--silk-3); margin-top: 0.35rem; }
 .patent svg { width: 64px; height: 64px; justify-self: end; transition: transform 0.4s var(--ease); }
 .patent:hover svg { transform: translateX(-4px); }
-.record { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.record { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
 .record div { padding: 1.2rem 1.2rem 1.2rem 0; border-bottom: 1px solid var(--line); }
 .record b { display: block; font-weight: 700; font-size: 16px; margin-bottom: 0.25rem; font-variation-settings: 'wdth' 96; }
 .record span { color: var(--silk-3); font-size: 14px; }

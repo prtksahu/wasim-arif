@@ -263,6 +263,26 @@
     }
   }
 
+  /* =================================================================== probe tip: stands in for the mouse arrow */
+  function probe() {
+    if (!FINE) return;
+    const tip = document.createElement('div');
+    tip.id = 'probe'; tip.setAttribute('aria-hidden', 'true');
+    document.body.append(tip);
+    const root = document.documentElement;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      root.classList.add('probe-on'); // the arrow goes only once the tip has a position
+      tip.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    }, { passive: true });
+    // pointerover also fires when the page scrolls under a still mouse
+    addEventListener('pointerover', (e) => {
+      tip.classList.toggle('on-link', !!e.target.closest('a, button, select, label, .pad'));
+      tip.classList.toggle('on-text', e.target.matches('input'));
+    }, { passive: true });
+    root.addEventListener('mouseleave', () => root.classList.remove('probe-on'));
+  }
+
   /* =================================================================== ground dust and cursor trace */
   function ground() {
     const cv = $('#dust');
@@ -297,9 +317,6 @@
           ctx.lineWidth = 1.6 * a + 0.2;
           ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
         }
-        const h = trail[trail.length - 1];
-        ctx.fillStyle = 'rgba(255,74,46,0.9)';
-        ctx.beginPath(); ctx.arc(h.x, h.y, 2.5, 0, 7); ctx.fill();
       }
     };
     requestAnimationFrame(loop);
@@ -846,7 +863,7 @@
   /* =================================================================== boot */
   function boot() {
     heroFacts(); rail(); waterfall(); spiral(); papers(); scope(); projects(); scholars(); honours(); chrome();
-    ground(); heroSpiral();
+    probe(); ground(); heroSpiral();
     const site = $('#site');
     document.documentElement.style.overflow = 'hidden';
     const reveal = () => {

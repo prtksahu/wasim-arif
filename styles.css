@@ -77,6 +77,26 @@ button { font: inherit; color: inherit; }
 .js .site.waiting { opacity: 0; transform: scale(0.9) translateY(6vh); filter: blur(14px); }
 .site.rise { transition: opacity 1.3s var(--ease), transform 1.6s var(--ease), filter 1.3s var(--ease); }
 
+/* ---------- probe tip: replaces the mouse arrow ---------- */
+#probe { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; display: none; }
+#probe::before {
+  content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--probe); border: 1.5px solid var(--mask); box-sizing: border-box;
+  transition: transform 0.18s var(--ease);
+}
+#probe::after {
+  content: ''; position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid var(--probe); box-sizing: border-box;
+  opacity: 0; transform: scale(0.4); transition: transform 0.18s var(--ease), opacity 0.18s;
+}
+#probe.on-link::before { transform: scale(0.5); }
+#probe.on-link::after { opacity: 1; transform: none; }
+@media (forced-colors: none) {
+  .probe-on, .probe-on * { cursor: none !important; }
+  .probe-on input { cursor: text !important; }
+  .probe-on #probe:not(.on-text) { display: block; }
+}
+
 /* ---------- ground: drifting dust + cursor trace ---------- */
 #dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 main, .nav, footer { position: relative; z-index: 1; }
